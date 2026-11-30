@@ -71,7 +71,7 @@ function abrir(p){
   $('#ficha').showModal();
   fbq('track','ViewContent',{content_ids:[p.id],content_type:'product',content_name:p.t,value:p.p,currency:'ARS'});
 }
-$('#fa').onclick=()=>{if(abierto)fbq('track','InitiateCheckout',{content_ids:[abierto.id],content_type:'product',value:abierto.p,currency:'ARS',num_items:1})};
+$('#fa').onclick=()=>{if(abierto)fbq('track','AddToCart',{content_ids:[abierto.id],content_type:'product',value:abierto.p,currency:'ARS'});fbq('track','InitiateCheckout',{content_ids:[abierto.id],content_type:'product',value:abierto.p,currency:'ARS',num_items:1})};
 $('.cerrar').onclick=()=>$('#ficha').close();
 $('#ficha').onclick=e=>{if(e.target.id==='ficha')$('#ficha').close()};
 pintar();
